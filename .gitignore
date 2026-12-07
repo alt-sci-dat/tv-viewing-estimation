@@ -25,3 +25,6 @@ derby.log
 
 # external public data (raw downloads; derived covariates are committed)
 data/external/raw/
+# generated Tableau workbook (absolute local paths)
+dashboard/*.twb
+dashboard/.~*

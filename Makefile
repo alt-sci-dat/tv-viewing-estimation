@@ -4,7 +4,7 @@
 NB_OUT := $(or $(TMPDIR),/tmp)/tvest-notebooks
 NOTEBOOKS := $(sort $(wildcard notebooks/0*.ipynb))
 
-.PHONY: help setup data experiments notebooks dashboard test test-fast lint format clean
+.PHONY: help setup data experiments notebooks dashboard tableau test test-fast lint format clean
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -30,6 +30,9 @@ notebooks:  ## Execute every notebook in order (writes reports/ and dashboard/da
 dashboard:  ## Regenerate the Tableau CSV extracts only
 	mkdir -p $(NB_OUT)
 	cd notebooks && uv run jupyter nbconvert --to notebook --execute 07_dashboard_export.ipynb --output-dir $(NB_OUT)
+
+tableau: dashboard  ## Regenerate the extracts and the Tableau workbook (.twb)
+	uv run python scripts/build_tableau_workbook.py
 
 test:  ## Run the full test suite (includes Spark tests; needs JDK 17/21)
 	uv run pytest

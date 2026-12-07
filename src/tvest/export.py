@@ -48,7 +48,12 @@ def _hours(est: pd.DataFrame) -> pd.DataFrame:
 def kpis(df: pd.DataFrame) -> pd.DataFrame:
     rows = [{"scope": "2021-2023 pooled", **estimate_mean(df)}]
     rows += [{"scope": str(y), **estimate_mean(g)} for y, g in df.groupby("year")]
-    return _hours(pd.DataFrame(rows))
+    out = _hours(pd.DataFrame(rows))
+    # Ready-made text for dashboard tiles (Tableau's STR() prints full float precision).
+    out["estimate_label"] = out.estimate_hours.map(lambda h: f"{h:.2f} h/day")
+    lo, hi = out.ci_low_hours, out.ci_high_hours
+    out["ci_label"] = "95% CI " + lo.map("{:.2f}".format) + "–" + hi.map("{:.2f}".format)
+    return out
 
 
 def by_age_year(df: pd.DataFrame) -> pd.DataFrame:

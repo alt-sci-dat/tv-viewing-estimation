@@ -7,6 +7,20 @@ the 160 ATUS replicate weights.
 
 Published link: _add after publishing_ (`https://public.tableau.com/app/profile/<you>/viz/...`)
 
+## Quick start: generated workbook
+
+`scripts/build_tableau_workbook.py` writes a ready-made workbook with all five sheets and the
+dashboard already laid out:
+
+```bash
+make tableau          # regenerate the CSVs and dashboard/tv_viewing_dashboard.twb
+open dashboard/tv_viewing_dashboard.twb
+```
+
+The .twb points at the CSVs by absolute path, so it is not committed. Before sharing or
+publishing, use **File → Save As → Tableau Packaged Workbook (.twbx)** to embed the data.
+The sections below describe how the same dashboard is built by hand.
+
 ## Data sources
 
 Connect each CSV as its own data source (Connect → Text file). No joins or blends are needed.

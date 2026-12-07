@@ -52,3 +52,18 @@ def test_bias_before_after_orders_estimators():
     out = bias_before_after(summary)
     assert out.estimator.tolist() == ["Unweighted", "Rake +income"]
     assert out.weighted.tolist() == [False, True]
+
+
+def test_kpi_labels_are_rounded_text():
+    from tvest.export import kpis
+
+    rng = np.random.default_rng(1)
+    n = 300
+    df = pd.DataFrame({"year": rng.choice([2021, 2022], n),
+                       "tv_min": rng.integers(0, 600, n).astype(float),
+                       "TUFINLWGT": rng.uniform(1, 2, n)})  # fmt: skip
+    for r in range(1, 161):
+        df[f"FINLWGT{r:03d}"] = df.TUFINLWGT * rng.uniform(0.9, 1.1, n)
+    out = kpis(df)
+    assert out.estimate_label.str.fullmatch(r"\d\.\d\d h/day").all()
+    assert out.ci_label.str.fullmatch(r"95% CI \d\.\d\d–\d\.\d\d").all()
