@@ -1,0 +1,24 @@
+# data (downloaded by scripts/download_atus.py; never committed)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+dashboard/*.hyper
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# notebooks / spark
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# os / env
+.DS_Store
+.env
