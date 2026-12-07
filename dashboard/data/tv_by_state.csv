@@ -1,0 +1,103 @@
+state,state_name,region,n,gamma,method,hours,ci_low_hours,ci_high_hours,cv,reliability,small_sample
+AK,Alaska,West,59,0.1,Direct (survey-weighted),2.4009,1.5184,3.2835,0.1875,Low (10–30%),True
+AL,Alabama,South,458,0.463,Direct (survey-weighted),3.3458,3.0816,3.61,0.0403,High (CV ≤ 5%),False
+AR,Arkansas,South,308,0.367,Direct (survey-weighted),2.8545,2.3964,3.3126,0.0819,Moderate (5–10%),False
+AZ,Arizona,West,549,0.509,Direct (survey-weighted),2.5543,2.3214,2.7871,0.0465,High (CV ≤ 5%),False
+CA,California,West,2367,0.817,Direct (survey-weighted),2.5359,2.4101,2.6618,0.0253,High (CV ≤ 5%),False
+CO,Colorado,West,451,0.459,Direct (survey-weighted),2.2625,1.9522,2.5728,0.07,Moderate (5–10%),False
+CT,Connecticut,Northeast,310,0.369,Direct (survey-weighted),2.7046,2.3215,3.0877,0.0723,Moderate (5–10%),False
+DC,District of Columbia,South,80,0.131,Direct (survey-weighted),1.9084,1.2234,2.5934,0.1831,Low (10–30%),True
+DE,Delaware,South,93,0.149,Direct (survey-weighted),3.706,2.7815,4.6304,0.1273,Low (10–30%),True
+FL,Florida,South,1382,0.723,Direct (survey-weighted),3.0148,2.7928,3.2367,0.0376,High (CV ≤ 5%),False
+GA,Georgia,South,692,0.566,Direct (survey-weighted),2.7425,2.4519,3.0331,0.0541,Moderate (5–10%),False
+HI,Hawaii,West,92,0.148,Direct (survey-weighted),2.6413,2.0532,3.2295,0.1136,Low (10–30%),True
+IA,Iowa,Midwest,397,0.428,Direct (survey-weighted),2.9474,2.6842,3.2105,0.0456,High (CV ≤ 5%),False
+ID,Idaho,West,170,0.243,Direct (survey-weighted),2.4153,1.7935,3.037,0.1313,Low (10–30%),False
+IL,Illinois,Midwest,965,0.645,Direct (survey-weighted),2.6098,2.3502,2.8695,0.0508,Moderate (5–10%),False
+IN,Indiana,Midwest,595,0.529,Direct (survey-weighted),3.1479,2.875,3.4208,0.0442,High (CV ≤ 5%),False
+KS,Kansas,Midwest,353,0.4,Direct (survey-weighted),2.9733,2.5274,3.4193,0.0765,Moderate (5–10%),False
+KY,Kentucky,South,442,0.454,Direct (survey-weighted),3.0066,2.6006,3.4127,0.0689,Moderate (5–10%),False
+LA,Louisiana,South,404,0.432,Direct (survey-weighted),2.9742,2.6327,3.3156,0.0586,Moderate (5–10%),False
+MA,Massachusetts,Northeast,685,0.564,Direct (survey-weighted),2.5463,2.2897,2.8029,0.0514,Moderate (5–10%),False
+MD,Maryland,South,461,0.465,Direct (survey-weighted),2.5517,2.2227,2.8807,0.0658,Moderate (5–10%),False
+ME,Maine,Northeast,142,0.211,Direct (survey-weighted),3.6399,2.8897,4.3901,0.1052,Low (10–30%),False
+MI,Michigan,Midwest,790,0.598,Direct (survey-weighted),2.7892,2.5684,3.01,0.0404,High (CV ≤ 5%),False
+MN,Minnesota,Midwest,510,0.49,Direct (survey-weighted),2.417,2.1349,2.6992,0.0596,Moderate (5–10%),False
+MO,Missouri,Midwest,534,0.502,Direct (survey-weighted),2.8091,2.5425,3.0757,0.0484,High (CV ≤ 5%),False
+MS,Mississippi,South,265,0.333,Direct (survey-weighted),3.3317,2.8043,3.8591,0.0808,Moderate (5–10%),False
+MT,Montana,West,127,0.193,Direct (survey-weighted),2.6714,1.925,3.4179,0.1426,Low (10–30%),False
+NC,North Carolina,South,811,0.605,Direct (survey-weighted),3.1085,2.8612,3.3557,0.0406,High (CV ≤ 5%),False
+ND,North Dakota,Midwest,87,0.141,Direct (survey-weighted),2.9387,2.1795,3.6978,0.1318,Low (10–30%),True
+NE,Nebraska,Midwest,205,0.279,Direct (survey-weighted),3.189,2.6048,3.7733,0.0935,Moderate (5–10%),False
+NH,New Hampshire,Northeast,130,0.197,Direct (survey-weighted),2.7241,2.3305,3.1177,0.0737,Moderate (5–10%),False
+NJ,New Jersey,Northeast,629,0.542,Direct (survey-weighted),2.8713,2.5439,3.1986,0.0582,Moderate (5–10%),False
+NM,New Mexico,West,239,0.311,Direct (survey-weighted),2.6706,2.3241,3.0171,0.0662,Moderate (5–10%),False
+NV,Nevada,West,257,0.326,Direct (survey-weighted),3.0224,2.4209,3.6238,0.1015,Low (10–30%),False
+NY,New York,Northeast,1141,0.683,Direct (survey-weighted),2.7174,2.5058,2.929,0.0397,High (CV ≤ 5%),False
+OH,Ohio,Midwest,911,0.632,Direct (survey-weighted),2.8122,2.6074,3.017,0.0372,High (CV ≤ 5%),False
+OK,Oklahoma,South,360,0.404,Direct (survey-weighted),3.3765,2.9552,3.7978,0.0637,Moderate (5–10%),False
+OR,Oregon,West,511,0.491,Direct (survey-weighted),2.2268,1.9935,2.4601,0.0535,Moderate (5–10%),False
+PA,Pennsylvania,Northeast,985,0.65,Direct (survey-weighted),2.8802,2.6219,3.1385,0.0458,High (CV ≤ 5%),False
+RI,Rhode Island,Northeast,82,0.134,Direct (survey-weighted),2.7872,2.2301,3.3443,0.102,Low (10–30%),True
+SC,South Carolina,South,527,0.498,Direct (survey-weighted),3.1278,2.8342,3.4213,0.0479,High (CV ≤ 5%),False
+SD,South Dakota,Midwest,100,0.159,Direct (survey-weighted),3.5896,2.3527,4.8266,0.1758,Low (10–30%),False
+TN,Tennessee,South,648,0.55,Direct (survey-weighted),2.8798,2.5695,3.1902,0.055,Moderate (5–10%),False
+TX,Texas,South,1886,0.78,Direct (survey-weighted),2.6542,2.5006,2.8078,0.0295,High (CV ≤ 5%),False
+UT,Utah,West,334,0.386,Direct (survey-weighted),2.4693,2.086,2.8527,0.0792,Moderate (5–10%),False
+VA,Virginia,South,711,0.573,Direct (survey-weighted),2.6564,2.3814,2.9314,0.0528,Moderate (5–10%),False
+VT,Vermont,Northeast,67,0.112,Direct (survey-weighted),2.7233,2.1271,3.3194,0.1117,Low (10–30%),True
+WA,Washington,West,696,0.567,Direct (survey-weighted),2.6456,2.4341,2.8571,0.0408,High (CV ≤ 5%),False
+WI,Wisconsin,Midwest,534,0.502,Direct (survey-weighted),2.9753,2.7416,3.209,0.0401,High (CV ≤ 5%),False
+WV,West Virginia,South,180,0.253,Direct (survey-weighted),3.6846,3.3107,4.0585,0.0518,Moderate (5–10%),False
+WY,Wyoming,West,59,0.1,Direct (survey-weighted),2.9239,2.3087,3.539,0.1073,Low (10–30%),True
+AK,Alaska,West,59,0.1,"Model-based (Fay–Herriot, benchmarked)",2.2318,1.8968,2.5668,0.0765,Moderate (5–10%),True
+AL,Alabama,South,458,0.463,"Model-based (Fay–Herriot, benchmarked)",3.1954,2.9614,3.4294,0.0373,High (CV ≤ 5%),False
+AR,Arkansas,South,308,0.367,"Model-based (Fay–Herriot, benchmarked)",2.9991,2.743,3.2553,0.0435,High (CV ≤ 5%),False
+AZ,Arizona,West,549,0.509,"Model-based (Fay–Herriot, benchmarked)",2.6621,2.4303,2.894,0.0444,High (CV ≤ 5%),False
+CA,California,West,2367,0.817,"Model-based (Fay–Herriot, benchmarked)",2.5043,2.3718,2.6367,0.027,High (CV ≤ 5%),False
+CO,Colorado,West,451,0.459,"Model-based (Fay–Herriot, benchmarked)",2.2944,2.0512,2.5377,0.054,Moderate (5–10%),False
+CT,Connecticut,Northeast,310,0.369,"Model-based (Fay–Herriot, benchmarked)",2.7803,2.516,3.0446,0.0484,High (CV ≤ 5%),False
+DC,District of Columbia,South,80,0.131,"Model-based (Fay–Herriot, benchmarked)",2.2499,1.8592,2.6407,0.0885,Moderate (5–10%),True
+DE,Delaware,South,93,0.149,"Model-based (Fay–Herriot, benchmarked)",3.2741,2.9646,3.5836,0.0482,High (CV ≤ 5%),True
+FL,Florida,South,1382,0.723,"Model-based (Fay–Herriot, benchmarked)",3.0611,2.8927,3.2295,0.028,High (CV ≤ 5%),False
+GA,Georgia,South,692,0.566,"Model-based (Fay–Herriot, benchmarked)",2.7633,2.5524,2.9741,0.0389,High (CV ≤ 5%),False
+HI,Hawaii,West,92,0.148,"Model-based (Fay–Herriot, benchmarked)",2.7266,2.3908,3.0624,0.0628,Moderate (5–10%),True
+IA,Iowa,Midwest,397,0.428,"Model-based (Fay–Herriot, benchmarked)",2.9809,2.7327,3.2291,0.0424,High (CV ≤ 5%),False
+ID,Idaho,West,170,0.243,"Model-based (Fay–Herriot, benchmarked)",2.6522,2.3517,2.9528,0.0578,Moderate (5–10%),False
+IL,Illinois,Midwest,965,0.645,"Model-based (Fay–Herriot, benchmarked)",2.6471,2.4572,2.8369,0.0366,High (CV ≤ 5%),False
+IN,Indiana,Midwest,595,0.529,"Model-based (Fay–Herriot, benchmarked)",2.9944,2.774,3.2149,0.0375,High (CV ≤ 5%),False
+KS,Kansas,Midwest,353,0.4,"Model-based (Fay–Herriot, benchmarked)",2.9554,2.7005,3.2103,0.044,High (CV ≤ 5%),False
+KY,Kentucky,South,442,0.454,"Model-based (Fay–Herriot, benchmarked)",2.9946,2.76,3.2291,0.0399,High (CV ≤ 5%),False
+LA,Louisiana,South,404,0.432,"Model-based (Fay–Herriot, benchmarked)",2.9701,2.7305,3.2096,0.0411,High (CV ≤ 5%),False
+MA,Massachusetts,Northeast,685,0.564,"Model-based (Fay–Herriot, benchmarked)",2.6355,2.4202,2.8508,0.0416,High (CV ≤ 5%),False
+MD,Maryland,South,461,0.465,"Model-based (Fay–Herriot, benchmarked)",2.697,2.461,2.9329,0.0446,High (CV ≤ 5%),False
+ME,Maine,Northeast,142,0.211,"Model-based (Fay–Herriot, benchmarked)",3.1414,2.8284,3.4544,0.0508,Moderate (5–10%),False
+MI,Michigan,Midwest,790,0.598,"Model-based (Fay–Herriot, benchmarked)",2.8293,2.6274,3.0311,0.0364,High (CV ≤ 5%),False
+MN,Minnesota,Midwest,510,0.49,"Model-based (Fay–Herriot, benchmarked)",2.5942,2.3632,2.8253,0.0454,High (CV ≤ 5%),False
+MO,Missouri,Midwest,534,0.502,"Model-based (Fay–Herriot, benchmarked)",2.8272,2.6005,3.054,0.0409,High (CV ≤ 5%),False
+MS,Mississippi,South,265,0.333,"Model-based (Fay–Herriot, benchmarked)",3.1646,2.8991,3.4302,0.0428,High (CV ≤ 5%),False
+MT,Montana,West,127,0.193,"Model-based (Fay–Herriot, benchmarked)",2.7915,2.4817,3.1014,0.0566,Moderate (5–10%),False
+NC,North Carolina,South,811,0.605,"Model-based (Fay–Herriot, benchmarked)",3.0498,2.8521,3.2475,0.033,High (CV ≤ 5%),False
+ND,North Dakota,Midwest,87,0.141,"Model-based (Fay–Herriot, benchmarked)",2.9645,2.6481,3.2808,0.0544,Moderate (5–10%),True
+NE,Nebraska,Midwest,205,0.279,"Model-based (Fay–Herriot, benchmarked)",2.9845,2.7055,3.2634,0.0476,High (CV ≤ 5%),False
+NH,New Hampshire,Northeast,130,0.197,"Model-based (Fay–Herriot, benchmarked)",2.8064,2.5042,3.1086,0.0549,Moderate (5–10%),False
+NJ,New Jersey,Northeast,629,0.542,"Model-based (Fay–Herriot, benchmarked)",2.7652,2.5426,2.9878,0.041,High (CV ≤ 5%),False
+NM,New Mexico,West,239,0.311,"Model-based (Fay–Herriot, benchmarked)",2.7806,2.4957,3.0656,0.0522,Moderate (5–10%),False
+NV,Nevada,West,257,0.326,"Model-based (Fay–Herriot, benchmarked)",2.5982,2.3217,2.8746,0.0542,Moderate (5–10%),False
+NY,New York,Northeast,1141,0.683,"Model-based (Fay–Herriot, benchmarked)",2.7144,2.5344,2.8944,0.0338,High (CV ≤ 5%),False
+OH,Ohio,Midwest,911,0.632,"Model-based (Fay–Herriot, benchmarked)",2.8242,2.6315,3.0168,0.0348,High (CV ≤ 5%),False
+OK,Oklahoma,South,360,0.404,"Model-based (Fay–Herriot, benchmarked)",3.1632,2.9133,3.4131,0.0403,High (CV ≤ 5%),False
+OR,Oregon,West,511,0.491,"Model-based (Fay–Herriot, benchmarked)",2.416,2.1819,2.6501,0.0494,High (CV ≤ 5%),False
+PA,Pennsylvania,Northeast,985,0.65,"Model-based (Fay–Herriot, benchmarked)",2.8875,2.6971,3.0778,0.0336,High (CV ≤ 5%),False
+RI,Rhode Island,Northeast,82,0.134,"Model-based (Fay–Herriot, benchmarked)",2.8426,2.5284,3.1567,0.0563,Moderate (5–10%),True
+SC,South Carolina,South,527,0.498,"Model-based (Fay–Herriot, benchmarked)",3.1172,2.8904,3.344,0.0371,High (CV ≤ 5%),False
+SD,South Dakota,Midwest,100,0.159,"Model-based (Fay–Herriot, benchmarked)",3.0693,2.7697,3.369,0.0498,High (CV ≤ 5%),False
+TN,Tennessee,South,648,0.55,"Model-based (Fay–Herriot, benchmarked)",2.8939,2.6817,3.1062,0.0374,High (CV ≤ 5%),False
+TX,Texas,South,1886,0.78,"Model-based (Fay–Herriot, benchmarked)",2.6654,2.5182,2.8126,0.0281,High (CV ≤ 5%),False
+UT,Utah,West,334,0.386,"Model-based (Fay–Herriot, benchmarked)",2.4987,2.1863,2.8111,0.0637,Moderate (5–10%),False
+VA,Virginia,South,711,0.573,"Model-based (Fay–Herriot, benchmarked)",2.7581,2.5516,2.9646,0.0382,High (CV ≤ 5%),False
+VT,Vermont,Northeast,67,0.112,"Model-based (Fay–Herriot, benchmarked)",3.055,2.7191,3.3909,0.056,Moderate (5–10%),True
+WA,Washington,West,696,0.567,"Model-based (Fay–Herriot, benchmarked)",2.5283,2.3131,2.7435,0.0434,High (CV ≤ 5%),False
+WI,Wisconsin,Midwest,534,0.502,"Model-based (Fay–Herriot, benchmarked)",2.9387,2.7119,3.1655,0.0393,High (CV ≤ 5%),False
+WV,West Virginia,South,180,0.253,"Model-based (Fay–Herriot, benchmarked)",3.3617,3.0696,3.6538,0.0443,High (CV ≤ 5%),False
+WY,Wyoming,West,59,0.1,"Model-based (Fay–Herriot, benchmarked)",2.7689,2.4484,3.0895,0.059,Moderate (5–10%),True

@@ -22,3 +22,6 @@ derby.log
 # os / env
 .DS_Store
 .env
+
+# external public data (raw downloads; derived covariates are committed)
+data/external/raw/

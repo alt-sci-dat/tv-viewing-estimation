@@ -1,8 +1,16 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -10,6 +18,17 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: astral-sh/setup-uv@v5
-      - run: uv sync
-      - run: uv run ruff check . && uv run ruff format --check .
-      - run: uv run pytest
+        with:
+          enable-cache: true
+      - name: Install (lockfile must be current)
+        run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: requirements.txt matches uv.lock
+        run: |
+          uv export --no-dev --no-hashes --format requirements-txt -o /tmp/req.txt -q
+          diff <(grep -v '^#' requirements.txt) <(grep -v '^#' /tmp/req.txt)
+      - name: Tests
+        run: uv run pytest -q

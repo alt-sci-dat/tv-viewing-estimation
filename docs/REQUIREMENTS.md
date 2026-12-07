@@ -14,7 +14,7 @@ Research behind these decisions: [01_atus_data.md](research/01_atus_data.md) and
 ---
 
 ## R0 Environment
-- Python 3.12 or 3.13 in a uv venv.
+- Python 3.12–3.14 in a uv venv (3.12 is the floor because `balance` needs it).
 - `pyspark` 4.x, plus pandas below 3 and pyarrow 18 or newer.
 - **JDK 17 or 21.** The Java 24 currently installed is not supported by Spark.
 - Must run on a laptop with 8 GB RAM using `local[*]` and `driver.memory=3g`.
@@ -64,7 +64,7 @@ Research behind these decisions: [01_atus_data.md](research/01_atus_data.md) and
 | ID | Requirement | Acceptance criterion |
 |---|---|---|
 | R6.1 | Direct state estimates for 51 states (2021–2023 pooled), with replicate-weight SE, n and CV | — |
-| R6.2 | Area-level covariates from ACS 5-year: % aged 65+, median age, broadband share, employment rate | Cached CSV |
+| R6.2 | Area-level covariates: Census population-estimates age structure (% 65+, % 15–24, age shares) plus region; ACS 5-year income, education, employment and broadband when `CENSUS_API_KEY` is set | Cached CSV (`data/external/state_covariates.csv`) |
 | R6.3 | Fay–Herriot EBLUP fitted by REML that we implement ourselves, cross-checked against `svy-sae` or R `sae` if available | — |
 | R6.4 | Evaluation: shrinkage plot, CV(direct) vs MSE(EBLUP), benchmarking to the national total, and a **pseudo-truth test** (shrink large states' samples to small n and check which estimator recovers the full-sample value) | — |
 
@@ -91,3 +91,18 @@ Research behind these decisions: [01_atus_data.md](research/01_atus_data.md) and
 | State n is too small for some states | This is the point of the small-area step; flag estimates with n<30 or CV>30% |
 | The answer depends on the shape of the skew | Run two or three skew scenarios |
 | Spark is overkill for about 25k rows | Use Spark for ingestion and feature building (where the job description asks for it) and pandas/sklearn for modelling, and explain why in the README |
+
+---
+
+## Status (Phase 8 complete)
+
+| Req | Status | Evidence |
+|---|---|---|
+| R0 | ✅ | Python 3.12, PySpark 4 on JDK 21, `uv sync --locked`, CI |
+| R1 | ✅ | `ingest.py`, `features.py`, `tests/test_ingest.py`, `reports/missingness.csv` |
+| R2 | ✅ | BLS benchmark matched (2.86 / 2.79 / 2.67 h); notebook 02 |
+| R3 | ✅ | `weighting.py`, notebook 03, `balance` cross-check |
+| R4 | ✅ | `impute.py`, `scripts/run_imputation_experiment.py`, notebook 04 |
+| R5 | ✅ | `fusion.py`, notebook 05 |
+| R6 | ✅ | `covariates.py`, `sae.py`, notebook 06. The keyless popest file replaced ACS as the default because the Census API now requires a key |
+| R7 | ✅ (publishing pending) | `export.py`, notebook 07, `dashboard/README.md`; Tableau Public publishing and the GitHub push need the owner's accounts |

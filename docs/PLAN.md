@@ -1,6 +1,6 @@
 # Project Plan
 
-The plan has 7 phases and assumes about 2–3 weeks of evenings. Each phase ends with a notebook, a module under `src/tvest/`, and tests.
+The plan has 9 phases (0–8) and assumes about 2–3 weeks of evenings. Each phase ends with a notebook, a module under `src/tvest/`, and tests.
 
 ```
 tv-viewing-estimation/
@@ -25,15 +25,15 @@ tv-viewing-estimation/
 
 | Phase | When | Work | Done when |
 |---|---|---|---|
-| **0. Research** ✅ | now | Data and methods research, requirements, plan | The docs in this folder |
-| **1. Setup** | Week 1, day 1 | Install JDK 17; set up `pyproject` with uv; ruff, pre-commit, pytest; Spark fixture; `git init` | `pytest` runs a Spark smoke test |
-| **2. Ingest and integrate** | Week 1, days 2–3 | Download script; explicit schemas; clean codes; join; write Parquet | Row and uniqueness invariants pass; missingness report |
-| **3. Benchmark and exploratory analysis** | Week 1, days 4–5 | Weighted mean and replicate standard error; charts by age, sex, employment, weekday/weekend, state; respondent count per state | Matches BLS to within ±0.01 hours |
-| **4. Bias and raking** | Week 2, days 1–2 | Skewed sampler; IPF; cross-check against `balance`; trimming; Monte Carlo over 200 draws | Table showing "bias fell from X to Y minutes" |
-| **5. Imputation** | Week 2, day 3 | Masking framework; 4–5 methods; grid of 3 rates × 2 mechanisms × 20 seeds | Table of RMSE and bias |
-| **6. Fusion** | Week 2, day 4 | PCA (scree plot); KNN fusion; baselines | Fused vs real TV: RMSE and distribution checks |
-| **7. Small-area estimation** | Week 2, day 5 to week 3, day 1 | ACS covariates; direct estimates; Fay–Herriot REML; pseudo-truth test | Shrinkage plot and comparison table |
-| **8. Delivery** | Week 3 | Tableau dashboard; README with results; CI; resume bullet; push to GitHub | Public repo and Tableau link |
+| **0. Research** ✅ | done | Data and methods research, requirements, plan | The docs in this folder |
+| **1. Setup** ✅ | Week 1, day 1 | Install JDK 21; set up `pyproject` with uv; ruff, pre-commit, pytest; Spark fixture; `git init` | `pytest` runs a Spark smoke test |
+| **2. Ingest and integrate** ✅ | Week 1, days 2–3 | Download script; explicit schemas; clean codes; join; write Parquet | Row and uniqueness invariants pass; missingness report |
+| **3. Benchmark and exploratory analysis** ✅ | Week 1, days 4–5 | Weighted mean and replicate standard error; charts by age, sex, employment, weekday/weekend, state; respondent count per state | Matches BLS to within ±0.01 hours |
+| **4. Bias and raking** ✅ | Week 2, days 1–2 | Skewed sampler; IPF; cross-check against `balance`; trimming; Monte Carlo over 200 draws | Table showing "bias fell from X to Y minutes" |
+| **5. Imputation** ✅ | Week 2, day 3 | Masking framework; 4–5 methods; grid of 3 rates × 2 mechanisms × 20 seeds | Table of RMSE and bias |
+| **6. Fusion** ✅ | Week 2, day 4 | PCA (scree plot); KNN fusion; baselines | Fused vs real TV: RMSE and distribution checks |
+| **7. Small-area estimation** ✅ | Week 2, day 5 to week 3, day 1 | Census covariates; direct estimates; Fay–Herriot REML; pseudo-truth test | Shrinkage plot and comparison table |
+| **8. Delivery** ✅ | Week 3 | Tableau extracts and build guide; README with results; Makefile; CI; resume bullets | Done locally; GitHub push and Tableau publishing are the owner's steps |
 
 ## Decisions already made (from research)
 1. Use the **`TUFINLWGT`** weight, not `TUFNWGTP`, which appears only in the multi-year files. TV = `t120303 + t120304`.
@@ -43,7 +43,8 @@ tv-viewing-estimation/
 5. Spark handles ingestion and features. pandas and sklearn handle the stats on about 25k rows. The README explains why.
 6. Write IPF and Fay–Herriot ourselves and check them against libraries (`balance`, `svy`/`svy-sae`). This shows the maths and adds testability.
 
-## Open questions for you
-- **Year range:** 2021–2023 as briefed, or 2021–2024? The 2024 data is released and adds about 7.7k respondents for the small-area step.
-- **Repository name and GitHub account** for the eventual push.
-- Do you have, or want to get, a **Census API key**? It is free and needed for the small-area covariates.
+## Open questions: resolved
+- **Year range:** kept 2021–2023 as briefed (adding 2024 is a one-line change in `download_atus.py` and `build_analysis_table.py`).
+- **Census API key:** not needed. The keyless Census population-estimates file supplies age-structure covariates; `CENSUS_API_KEY` optionally adds ACS variables.
+- **Python:** 3.12 (not 3.11) because `balance` requires it.
+- **Repository name and GitHub account:** still open, for the owner's push.
