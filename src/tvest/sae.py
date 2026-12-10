@@ -159,3 +159,47 @@ def pseudo_truth_experiment(
                          "direct_err": yv[i] - truth, "eblup_err": fit.eblup[i] - truth,
                          "gamma": fit.gamma[i], "sigma2_u": fit.sigma2_u})  # fmt: skip
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------
+# Production table (used by notebook 06's final model and the automated refresh)
+# ---------------------------------------------------------------------------
+
+AGE_COVARIATES = ["pct_65plus", "pct_15_24"]
+REGION_COVARIATES = ["reg_South", "reg_West", "reg_Midwest"]  # Northeast is the reference
+
+
+def state_estimates(df: pd.DataFrame, covariates: pd.DataFrame) -> pd.DataFrame:
+    """Direct and benchmarked Fay–Herriot estimates per state, one row per state.
+
+    Same model as notebook 06 (age structure + region), returning the columns of
+    ``reports/sae/state_estimates.csv``.
+    """
+    # Imported here: tvest.estimate does not depend on this module, so no cycle.
+    from tvest.estimate import domain_estimates, estimate_mean
+
+    d = domain_estimates(df, "state").rename(columns={"estimate": "direct", "se": "se_direct"})
+    d["var_direct"] = d.se_direct**2
+    d["psi"], _ = gvf_smooth(d.var_direct, d.n)
+    region = df.groupby("state").region.first()
+    areas = d.merge(covariates, on="state", validate="one_to_one")
+    for r in ["South", "West", "Midwest"]:
+        areas[f"reg_{r}"] = (areas.state.map(region) == r).astype(float)
+    cols = AGE_COVARIATES + REGION_COVARIATES
+    fit = fit_fay_herriot(areas.direct, design(areas, cols), areas.psi)
+
+    res = areas[["state", "n", "direct", "se_direct"]].copy()
+    res["eblup"] = fit.eblup
+    res["rmse_eblup"] = np.sqrt(fit.mse)
+    res["synthetic"] = fit.synthetic
+    res["gamma"] = fit.gamma
+    res["cv_direct"] = res.se_direct / res.direct
+    res["cv_eblup"] = res.rmse_eblup / res.eblup
+    pop = df.groupby("state").TUFINLWGT.sum().reindex(res.state).to_numpy()
+    res["eblup_benchmarked"] = benchmark(fit.eblup, pop, estimate_mean(df)["estimate"])
+    return res.assign(
+        direct_hours=res.direct / 60,
+        eblup_hours=res.eblup_benchmarked / 60,
+        direct_reliable=(res.n >= 100) & (res.cv_direct <= 0.10),
+        region=res.state.map(region),
+    )

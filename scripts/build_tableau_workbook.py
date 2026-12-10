@@ -71,6 +71,8 @@ def column_types(name: str) -> dict[str, tuple[str, str]]:
 
 
 TYPES = {name: column_types(name) for name in SOURCES}
+# Single survey years present in the extract, for the headline tile order.
+YEARS = sorted(v for v in pd.read_csv(DATA / "kpis.csv", dtype=str).scope if v.isdigit())
 CAPTIONS = {
     "estimate_hours": "TV hours/day", "hours": "TV hours/day", "age_grp": "Age group",
     "day_name": "Day", "scope": "Period", "bias": "Bias (min/day)", "scenario": "Panel skew",
@@ -319,8 +321,10 @@ def build_worksheets(worksheets: ET.Element) -> None:
     scope = s.d("scope")
     worksheet(
         worksheets, s, rows="", cols=scope, mark="Text",
-        encodings=[("text", s.d("estimate_label")), ("text", s.d("ci_label"))],
-        sorts=[lambda v: manual_sort(v, scope, ["2021-2023 pooled", "2021", "2022", "2023"])],
+        encodings=[("text", s.d("estimate_label")), ("text", s.d("ci_label")),
+                   ("text", s.d("detail_label"))],
+        # "Pooled" first; single years follow in ascending order whatever years the data holds.
+        sorts=[lambda v: manual_sort(v, scope, ["Pooled", *YEARS])],
         title="Average daily TV time, US population 15+",
     )  # fmt: skip
 
@@ -332,7 +336,7 @@ def build_worksheets(worksheets: ET.Element) -> None:
                ("tooltip", s.m("n", "sum"))]  # fmt: skip
     worksheet(
         worksheets, s, rows=est, cols=age, mark="Bar", encodings=tooltip,
-        filters=[lambda v: member_filter(v, year, keep=["2021-2023"])],
+        filters=[lambda v: member_filter(v, year, keep=["Pooled"])],
         mark_color=BLUE, show_labels=True, title="TV hours per day by age group",
     )  # fmt: skip
 
@@ -429,9 +433,10 @@ def build_dashboard(root: ET.Element) -> None:
             sub(ft, "run", "How much TV does America watch?", bold="true", fontsize="20",
                 fontcolor="#191919")  # fmt: skip
             sub(ft, "run", "Æ\n")
-            sub(ft, "run", "Survey-weighted estimates from the American Time Use Survey "
-                "2021–2023 (25,771 diaries) with 95% confidence intervals from 160 "
-                "replicate weights.", fontsize="10", fontcolor=GREY)  # fmt: skip
+            sub(ft, "run", "Survey-weighted estimates from the American Time Use Survey, "
+                "pooled over the latest three survey years (see the headline tiles), with 95% "
+                "confidence intervals from 160 replicate weights. Refreshed automatically when "
+                "BLS publishes a new year.", fontsize="10", fontcolor=GREY)  # fmt: skip
         elif name == "footer":
             z = sub(top, "zone", **geo, **{"type-v2": "text"})
             sub(sub(z, "formatted-text"), "run",

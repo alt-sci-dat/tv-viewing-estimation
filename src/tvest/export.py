@@ -13,6 +13,7 @@ import pandas as pd
 
 from tvest.estimate import domain_estimates, estimate_mean
 from tvest.features import AGE_BINS, DAY_NAMES
+from tvest.releases import period_label
 
 AGE_ORDER = [f"{lo}-{hi}" if hi < 85 else f"{lo}+" for lo, hi in AGE_BINS]
 DAY_ORDER = [DAY_NAMES[i] for i in (2, 3, 4, 5, 6, 7, 1)]  # Mon..Sun
@@ -45,20 +46,28 @@ def _hours(est: pd.DataFrame) -> pd.DataFrame:
     return out.drop(columns=["estimate", "ci_low", "ci_high", "se"])
 
 
+POOLED = "Pooled"  # stable label, so dashboard filters and sorts survive a data refresh
+
+
 def kpis(df: pd.DataFrame) -> pd.DataFrame:
-    rows = [{"scope": "2021-2023 pooled", **estimate_mean(df)}]
-    rows += [{"scope": str(y), **estimate_mean(g)} for y, g in df.groupby("year")]
+    years = sorted(int(y) for y in df.year.unique())
+    rows = [{"scope": POOLED, "period": period_label(years), **estimate_mean(df)}]
+    rows += [{"scope": str(y), "period": str(y), **estimate_mean(g)} for y, g in df.groupby("year")]
     out = _hours(pd.DataFrame(rows))
+    out["scope_order"] = range(len(out))
     # Ready-made text for dashboard tiles (Tableau's STR() prints full float precision).
     out["estimate_label"] = out.estimate_hours.map(lambda h: f"{h:.2f} h/day")
     lo, hi = out.ci_low_hours, out.ci_high_hours
     out["ci_label"] = "95% CI " + lo.map("{:.2f}".format) + "–" + hi.map("{:.2f}".format)
+    out["detail_label"] = out.period + " · " + out.n.map("{:,} diaries".format)
     return out
 
 
 def by_age_year(df: pd.DataFrame) -> pd.DataFrame:
-    pooled = domain_estimates(df, "age_grp").assign(year="2021-2023")
+    years = sorted(int(y) for y in df.year.unique())
+    pooled = domain_estimates(df, "age_grp").assign(year=POOLED, period=period_label(years))
     yearly = domain_estimates(df, ["year", "age_grp"]).astype({"year": str})
+    yearly["period"] = yearly.year
     out = _hours(pd.concat([pooled, yearly], ignore_index=True))
     out["age_order"] = out.age_grp.map({a: i for i, a in enumerate(AGE_ORDER)})
     return out.sort_values(["year", "age_order"])

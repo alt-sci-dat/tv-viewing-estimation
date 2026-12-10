@@ -16,6 +16,10 @@ dependencies = [
     "requests>=2.31",
 ]
 
+[project.optional-dependencies]
+# Google Sheets mirror for the automated dashboard refresh (scripts/refresh.py --sheets)
+sheets = ["gspread>=6.1"]
+
 [dependency-groups]
 dev = [
     "pytest>=8",

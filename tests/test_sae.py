@@ -108,3 +108,28 @@ def test_age_structure_and_synthetic():
     assert cov[shares].sum(axis=1).iloc[0] == pytest.approx(1.0)
     rate = pd.Series(100.0, index=["15-24", "25-34", "35-44", "45-54", "55-64", "65-74", "75+"])
     assert synthetic_estimate(cov, rate).iloc[0] == pytest.approx(100.0)
+
+
+def test_state_estimates_table_columns_and_benchmark():
+    from tvest.estimate import estimate_mean
+    from tvest.sae import state_estimates
+
+    rng = np.random.default_rng(3)
+    states = {"AK": "West", "CA": "West", "TX": "South", "NY": "Northeast", "OH": "Midwest",
+              "FL": "South", "WA": "West", "IL": "Midwest"}  # fmt: skip
+    sizes = [40, 900, 700, 600, 300, 650, 200, 400]
+    df = pd.concat(
+        pd.DataFrame({"state": s, "region": r,
+                      "tv_min": rng.gamma(2, 80, k), "TUFINLWGT": rng.uniform(1, 3, k)})
+        for (s, r), k in zip(states.items(), sizes, strict=True)
+    ).reset_index(drop=True)  # fmt: skip
+    for i in range(1, 161):
+        df[f"FINLWGT{i:03d}"] = df.TUFINLWGT * rng.uniform(0.8, 1.2, len(df))
+    cov = pd.DataFrame({"state": list(states), "pct_65plus": rng.uniform(14, 22, 8),
+                        "pct_15_24": rng.uniform(11, 15, 8)})  # fmt: skip
+    out = state_estimates(df, cov)
+    assert len(out) == 8 and out.gamma.between(0, 1).all()
+    pop = df.groupby("state").TUFINLWGT.sum().reindex(out.state).to_numpy()
+    bench = np.sum(pop * out.eblup_benchmarked) / pop.sum()
+    assert bench == pytest.approx(estimate_mean(df)["estimate"])
+    assert out.set_index("state").loc["AK", "region"] == "West"

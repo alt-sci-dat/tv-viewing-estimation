@@ -67,3 +67,22 @@ def test_kpi_labels_are_rounded_text():
     out = kpis(df)
     assert out.estimate_label.str.fullmatch(r"\d\.\d\d h/day").all()
     assert out.ci_label.str.fullmatch(r"95% CI \d\.\d\d–\d\.\d\d").all()
+
+
+def test_pooled_label_is_stable_and_period_comes_from_data():
+    from tvest.export import POOLED, by_age_year, kpis
+
+    rng = np.random.default_rng(2)
+    n = 400
+    df = pd.DataFrame({"year": rng.choice([2023, 2024, 2025], n),
+                       "age_grp": rng.choice(["15-24", "75+"], n),
+                       "tv_min": rng.integers(0, 600, n).astype(float),
+                       "TUFINLWGT": rng.uniform(1, 2, n)})  # fmt: skip
+    for r in range(1, 161):
+        df[f"FINLWGT{r:03d}"] = df.TUFINLWGT * rng.uniform(0.9, 1.1, n)
+    k = kpis(df)
+    assert k.scope.tolist() == [POOLED, "2023", "2024", "2025"]
+    assert k.period.iloc[0] == "2023–2025"
+    assert k.detail_label.iloc[0] == f"2023–2025 · {n} diaries"
+    a = by_age_year(df)
+    assert set(a[a.year == POOLED].period) == {"2023–2025"}

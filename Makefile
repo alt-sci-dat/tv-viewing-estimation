@@ -4,7 +4,7 @@
 NB_OUT := $(or $(TMPDIR),/tmp)/tvest-notebooks
 NOTEBOOKS := $(sort $(wildcard notebooks/0*.ipynb))
 
-.PHONY: help setup data experiments notebooks dashboard tableau test test-fast lint format clean
+.PHONY: help setup data experiments notebooks dashboard tableau refresh-check test test-fast lint format clean
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -33,6 +33,9 @@ dashboard:  ## Regenerate the Tableau CSV extracts only
 
 tableau: dashboard  ## Regenerate the extracts and the Tableau workbook (.twb)
 	uv run python scripts/build_tableau_workbook.py
+
+refresh-check:  ## Is a newer ATUS year on bls.gov than the dashboard has? (needs ATUS_CONTACT_EMAIL)
+	uv run python scripts/refresh.py check
 
 test:  ## Run the full test suite (includes Spark tests; needs JDK 17/21)
 	uv run pytest

@@ -7,6 +7,8 @@ the 160 ATUS replicate weights.
 
 Packaged workbook (data embedded): [tv_viewing_dashboard.twbx](tv_viewing_dashboard.twbx). Public link: _add after publishing to Tableau Public_.
 
+Live version: the extracts are refreshed automatically when BLS publishes a new year and mirrored to a Google Sheet that Tableau Public keeps in sync ([docs/REFRESH.md](../docs/REFRESH.md)).
+
 ## Quick start: generated workbook
 
 `scripts/build_tableau_workbook.py` writes a ready-made workbook with all five sheets and the
@@ -27,8 +29,8 @@ Connect each CSV as its own data source (Connect → Text file). No joins or ble
 
 | File | Grain | Key fields |
 |---|---|---|
-| `kpis.csv` | scope (pooled, 2021, 2022, 2023) | `estimate_hours`, `ci_low_hours`, `ci_high_hours`, `n` |
-| `tv_by_age_year.csv` | year (incl. `2021-2023`) × age group | `age_grp`, `age_order`, `estimate_hours`, CI |
+| `kpis.csv` | scope (`Pooled` plus each survey year) | `estimate_hours`, `ci_low_hours`, `ci_high_hours`, `n` |
+| `tv_by_age_year.csv` | year (incl. `Pooled`) × age group | `age_grp`, `age_order`, `estimate_hours`, CI |
 | `tv_by_day_age.csv` | weekday × age group (+ `All ages`) | `day_name`, `day_order`, `weekend`, `age_grp`, `age_order` |
 | `tv_by_state.csv` | state × method | `state` (postal code), `method`, `hours`, CI, `cv`, `reliability`, `small_sample`, `gamma` |
 | `bias_before_after.csv` | scenario × estimator | `bias`, `abs_bias`, `deff`, `weighted`, `*_order` |
@@ -54,14 +56,14 @@ Use one sequential hue on the map, never a rainbow.
 ## Sheets
 
 ### 1. KPI tiles (`kpis.csv`)
-- Filter `scope` = `2021-2023 pooled`. Text mark: `estimate_hours` formatted `0.00 "h/day"`.
+- Filter `scope` = `Pooled` (stable across refreshes; `period` / `detail_label` say which years). Text mark: `estimate_hours` formatted `0.00 "h/day"`.
 - Second line: `"95% CI " + STR(ROUND([ci_low_hours],2)) + "–" + STR(ROUND([ci_high_hours],2))`.
-- Duplicate the sheet for 2021, 2022 and 2023 (or put `scope` on Columns for a row of tiles).
+- Duplicate the sheet for each year (or put `scope` on Columns for a row of tiles).
 
 ### 2. TV by age (`tv_by_age_year.csv`)
 - Columns `age_grp` (sorted by `age_order`), Rows `estimate_hours`, Mark Bar, colour `#257de0`.
 - CI: Dual axis is not needed; add a **reference band** per cell from `ci_low_hours` to `ci_high_hours`, or switch the mark to Gantt with size `ci_high_hours - ci_low_hours`.
-- `year` → Filters → Show filter → **single value (list)**, default `2021-2023`.
+- `year` → Filters → Show filter → **single value (list)**, default `Pooled`.
 - Tooltip: `<age_grp>: <estimate_hours> h/day (95% CI <ci_low_hours>–<ci_high_hours>), n = <n>`.
 
 ### 3. Weekday × age heatmap (`tv_by_day_age.csv`)
